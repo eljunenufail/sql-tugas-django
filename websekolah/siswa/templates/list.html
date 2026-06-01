@@ -1,0 +1,85 @@
+
+{% extends 'base.html' %}
+
+{% block title %} Daftar Siswa {% endblock %}
+
+{% block content %} 
+    <h1 class="text-3xl font-bold text-slate-900">
+        Daftar Siswa
+    </h1>
+    <p class="text-gray-600">Halaman daftar siswa-siswa kelas X - HSI Boarding School Purworejo</p>
+<br>
+    
+<a href="{% url 'siswa_create' %}"
+       class="inline-flex justify-center px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        + Tambah Siswa
+    </a>
+<br><br>
+<table class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-slate-100 text-left text-slate-700">
+                <th class="p-3 border border-slate-200">ID</th>
+                <th class="p-3 border border-slate-200">Nama</th>
+                <th class="p-3 border border-slate-200">Umur</th>
+                <th class="p-3 border border-slate-200">Tgl Lahir</th>
+                <th class="p-3 border border-slate-200">Status Hadir</th>
+                <th class="p-3 border border-slate-200">Nilai Akhir</th>
+                <th class="p-3 border border-slate-200">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+  {% for siswa in data %}
+
+  <tr>
+      <td class="p-3 border border-slate-200">
+        {{ forloop.counter }}
+
+      </td>
+      <td class="p-3 border border-slate-200">
+        {{ siswa.nama }}
+
+      </td>
+      <td class="p-3 border border-slate-200">
+        {{ siswa.umur }}
+
+      </td>
+
+      </td>
+      <td class="p-3 border border-slate-200">
+        {{ siswa.tgl_lahir }}
+        
+      </td>
+      <td class="p-3 border border-slate-200">
+        {{ siswa.status_hadir }}
+        
+      </td>
+      <td class="p-3 border border-slate-200">
+        {{ siswa.nilai_akhir }}
+        
+      </td>
+      <td class="p-3 border border-slate-200 gap-2">
+        <a href="{% url 'siswa_detail' siswa.id %}" class="px-3 py-1
+         rounded-md bg-blue-300 text-white hover:bg-slate-200">
+         Detail
+        </a>
+        <a href="{% url 'siswa_update' siswa.id %}" class="px-3 py-1 gap-2 m-1
+         rounded-md bg-green-300 text-white hover:bg-green-400">
+         Edit
+        </a>
+        <a href="{% url 'siswa_delete' siswa.id %}" class="px-3 py-1 gap-2 m-1
+         rounded-md bg-red-300 text-white hover:bg-red-400">
+         Hapus
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+    
+    
+    <!-- ntar disini isi data dari db nya -->
+</tbody>
+</table>
+
+<!-- data table ntar disini -->
+
+{% endblock %}
